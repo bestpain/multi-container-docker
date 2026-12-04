@@ -20,14 +20,14 @@ test:
 build:
   stage: build
   script:
-    - docker build -t bestpain/multi-client ./client
-    - docker build -t bestpain/multi-nginx ./nginx
-    - docker build -t bestpain/multi-server ./server
-    - docker build -t bestpain/multi-worker ./worker
+    - docker build -t $DOCKER_USERNAME/multi-client ./client
+    - docker build -t $DOCKER_USERNAME/multi-nginx ./nginx
+    - docker build -t $DOCKER_USERNAME/multi-server ./server
+    - docker build -t $DOCKER_USERNAME/multi-worker ./worker
     # login to docker
     - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
     # push these images to docker hub
-    - docker push bestpain/multi-client
-    - docker push bestpain/multi-nginx
-    - docker push bestpain/multi-server
-    - docker push bestpain/multi-worker
+    - docker push $DOCKER_USERNAME/multi-client
+    - docker push $DOCKER_USERNAME/multi-nginx
+    - docker push $DOCKER_USERNAME/multi-server
+    - docker push $DOCKER_USERNAME/multi-worker
