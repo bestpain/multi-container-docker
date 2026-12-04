@@ -1,0 +1,15 @@
+sudo: required
+services:
+  - docker
+
+before_install:
+  - docker build -t bestpain/react-test -f ./client/Dockerfile.dev ./client
+
+scripts:
+  - docker run bestpain/react-test npm test -- --coverage
+
+after_success:
+  - docker build -t bestpain/multi-client ./client
+  - docker build -t bestpain/multi-nginx ./nginx
+  - docker build -t bestpain/mutli-server ./server
+  - docker build -t bestpain/multi-worker ./worker

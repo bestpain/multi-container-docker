@@ -1,0 +1,27 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+
+stages:
+  - test
+  - build
+
+before_script:
+  - docker build -t bestpain/react-test -f ./client/Dockerfile.dev ./client
+
+test:
+  stage: test
+  script:
+    - docker run -e CI=true bestpain/react-test npm test -- --coverage
+
+build:
+  stage: build
+  script:
+    - docker build -t bestpain/multi-client ./client
+    - docker build -t bestpain/multi-nginx ./nginx
+    - docker build -t bestpain/multi-server ./server
+    - docker build -t bestpain/multi-worker ./worker
