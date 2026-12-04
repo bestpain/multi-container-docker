@@ -10,11 +10,10 @@ stages:
   - test
   - build
 
-before_script:
-  - docker build -t bestpain/react-test -f ./client/Dockerfile.dev ./client
-
 test:
   stage: test
+  before_script:
+    - docker build -t bestpain/react-test -f ./client/Dockerfile.dev ./client
   script:
     - docker run -e CI=true bestpain/react-test npm test -- --coverage
 
