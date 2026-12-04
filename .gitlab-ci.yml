@@ -24,3 +24,10 @@ build:
     - docker build -t bestpain/multi-nginx ./nginx
     - docker build -t bestpain/multi-server ./server
     - docker build -t bestpain/multi-worker ./worker
+    # login to docker
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    # push these images to docker hub
+    - docker push bestpain/multi-client
+    - docker push bestpain/multi-nginx
+    - docker push bestpain/multi-server
+    - docker push bestpain/multi-worker
