@@ -17,5 +17,8 @@ jobs:
 
       - name: Push to GitLab
         run: |
-          git remote add gitlab https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/bestpain-group/multi-container-docker.git
+          git remote add gitlab https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/bestpain/multi-container-docker.git
           git push --force gitlab ${{ github.ref_name }}
+
+
+https://gitlab.com/bestpain/multi-container-docker
