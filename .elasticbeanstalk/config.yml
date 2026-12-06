@@ -1,0 +1,8 @@
+global:
+  application_name: multi-docker
+  default_region: ap-southeast-2
+  default_platform: Docker
+
+branch-defaults:
+  master:
+    environment: MultiDocker-env

@@ -9,6 +9,7 @@ variables:
 stages:
   - test
   - build
+  - deploy
 
 test:
   stage: test
@@ -31,3 +32,18 @@ build:
     - docker push $DOCKER_USERNAME/multi-nginx
     - docker push $DOCKER_USERNAME/multi-server
     - docker push $DOCKER_USERNAME/multi-worker
+
+deploy:
+  stage: deploy
+  image: python:3.11
+
+  before_script:
+    - pip install --no-cache-dir awsebcli
+
+  script:
+    - eb deploy MultiDocker-env
+    - test -n "$AWS_ACCESS_KEY" && echo "AWS_ACCESS_KEY exists"
+    - test -n "$AWS_SECRET_KEY" && echo "AWS_SECRET_KEY exists"
+
+  only:
+    - master
