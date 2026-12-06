@@ -4,6 +4,9 @@ services:
     image: techleadnr/multi-nginx:latest
     ports:
       - "80:80"
+    depends_on:
+      - client
+      - server
 
   client:
     image: techleadnr/multi-client:latest
