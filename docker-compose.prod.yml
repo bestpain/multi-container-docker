@@ -1,0 +1,17 @@
+version: "3"
+services:
+  nginx:
+    image: techleadnr/multi-nginx:latest
+    ports:
+      - "80:80"
+
+  client:
+    image: techleadnr/multi-client:latest
+
+  server:
+    image: techleadnr/multi-server:latest
+    restart: always
+
+  worker:
+    image: techleadnr/multi-worker:latest
+    restart: always

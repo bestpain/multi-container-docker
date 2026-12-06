@@ -39,6 +39,7 @@ deploy:
 
   before_script:
     - pip install --no-cache-dir awsebcli
+    - cp docker-compose.prod.yml docker-compose.yml
 
   script:
     - eb deploy MultiDocker-env
