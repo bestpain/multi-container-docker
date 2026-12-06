@@ -42,8 +42,8 @@ deploy:
 
   script:
     - eb deploy MultiDocker-env
-    - test -n "$AWS_ACCESS_KEY" && echo "AWS_ACCESS_KEY exists"
-    - test -n "$AWS_SECRET_KEY" && echo "AWS_SECRET_KEY exists"
+    - test -n "$AWS_ACCESS_KEY_ID" && echo "AWS_ACCESS_KEY_ID exists"
+    - test -n "$AWS_SECRET_ACCESS_KEY" && echo "AWS_SECRET_ACCESS_KEY exists"
 
   only:
     - master
