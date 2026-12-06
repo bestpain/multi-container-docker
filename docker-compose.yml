@@ -1,47 +1,28 @@
+version: "3"
 services:
-  mysql:
-    image: "mysql:latest"
-    environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=complex
-  redis:
-    image: "redis:latest"
   nginx:
-    restart: always
-    build:
-      dockerfile: Dockerfile.dev
-      context: ./nginx
+    image: techleadnr/multi-nginx:latest
     ports:
-      - "3000:80"
-  api:
-    build:
-      dockerfile: Dockerfile.dev
-      context: ./server
-    volumes:
-      - /app/node_modules
-      - ./server:/app
-    environment:
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
-      - MYSQL_USER=root
-      - MYSQL_HOST=mysql
-      - MYSQL_DATABASE=complex
-      - MYSQL_PASSWORD=root
-      - MYSQL_PORT=3306
+      - "80:80"
+
   client:
-    build:
-      dockerfile: Dockerfile.dev
-      context: ./client
-    volumes:
-      - /app/node_modules
-      - ./client:/app
-  worker:
-    build:
-      dockerfile: Dockerfile.dev
-      context: ./worker
-    volumes:
-      - /app/node_modules
-      - ./worker:/app
+    image: techleadnr/multi-client:latest
+
+  server:
+    image: techleadnr/multi-server:latest
     environment:
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      restart: always
+
+  worker:
+    image: techleadnr/multi-worker:latest
+    environment:
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      restart: always
